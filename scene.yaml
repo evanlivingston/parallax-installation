@@ -1,0 +1,98 @@
+# Scene composition file
+# Press L in the app to hot-reload without restarting.
+#
+# Coordinate system (all distances in meters):
+#   X -> right
+#   Y -> up
+#   Z -> toward viewer  (screen=0, viewer~+1.8, behind screen=negative)
+#
+# Depth guide:
+#   z: +1.0   floating 1m in front of screen (toward viewer)
+#   z:  0.0   at screen plane
+#   z: -1.0   1m behind screen (window effect)
+#   z: -3.0   deep background
+
+background: [0.02, 0.02, 0.04]   # RGB 0 to 1
+
+objects:
+
+  # Chairs at three depths so parallax shift is obvious
+
+  - name: chair_center
+    type: glb
+    path: ~/Downloads/plastic_monobloc_chair.glb
+    position: [0.0, -0.36, 0.0]    # [x, y, z]
+    scale: 0.82
+    color: [0.92, 0.90, 0.88]      # off-white plastic
+
+  - name: chair_back
+    type: glb
+    path: ~/Downloads/plastic_monobloc_chair.glb
+    position: [-0.55, -0.36, -1.4]
+    scale: 0.70
+    color: [0.60, 0.75, 0.90]      # cool blue
+
+  - name: chair_front
+    type: glb
+    path: ~/Downloads/plastic_monobloc_chair.glb
+    position: [0.50, -0.36, 0.55]
+    scale: 0.58
+    color: [0.90, 0.65, 0.50]      # warm orange
+
+  # Floating accent cubes as depth cues
+
+  - name: cube_near_left
+    type: cube
+    position: [-0.70, 0.30, 0.60]
+    scale: 0.06
+    color: [0.90, 0.40, 0.30]
+    spin_axis: [1, 1, 0]
+    spin_speed: 0.60
+
+  - name: cube_near_right
+    type: cube
+    position: [0.75, 0.25, 0.60]
+    scale: 0.05
+    color: [0.30, 0.70, 0.90]
+    spin_axis: [0, 1, 1]
+    spin_speed: 0.50
+
+  - name: cube_mid_left
+    type: cube
+    position: [-0.60, -0.25, -1.00]
+    scale: 0.08
+    color: [0.80, 0.80, 0.30]
+    spin_axis: [1, 0, 1]
+    spin_speed: 0.40
+
+  - name: cube_mid_right
+    type: cube
+    position: [0.65, 0.10, -1.00]
+    scale: 0.07
+    color: [0.40, 0.90, 0.60]
+    spin_axis: [1, 1, 0]
+    spin_speed: 0.45
+
+  - name: cube_deep_center
+    type: cube
+    position: [0.00, 0.40, -2.50]
+    scale: 0.12
+    color: [0.60, 0.30, 0.90]
+    spin_axis: [0, 1, 0]
+    spin_speed: 0.20
+
+  - name: cube_deep_left
+    type: cube
+    position: [-0.90, 0.00, -2.50]
+    scale: 0.14
+    color: [0.30, 0.50, 0.90]
+    spin_axis: [1, 0, 0]
+    spin_speed: 0.18
+
+  - name: cube_deep_right
+    type: cube
+    position: [0.90, -0.10, -2.50]
+    scale: 0.14
+    color: [0.90, 0.50, 0.30]
+    spin_axis: [0, 0, 1]
+    spin_speed: 0.22

@@ -1,0 +1,7 @@
+numpy>=1.24
+opencv-python>=4.8
+mediapipe>=0.10
+moderngl>=5.10
+pygame>=2.5
+# Optional: uncomment for Intel RealSense depth camera
+# pyrealsense2>=2.54

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Godot
+godot/.godot/
+godot/assets/*.import
+godot/assets/sculpture_src/
+
+# Large binary assets - track the GLBs but not generated textures
+godot/assets/*_0.jpg
+godot/assets/*_0.png
+godot/assets/*_1.png
+godot/assets/*_2.png
+godot/assets/*_3.png
+
+# MediaPipe model (large, downloadable)
+face_landmarker.task
+
+# macOS
+.DS_Store
+.claude/

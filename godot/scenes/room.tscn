@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="floor_mesh"]
+size = Vector3(8, 0.05, 16)
+
+[sub_resource type="StandardMaterial3D" id="floor_mat"]
+albedo_color = Color(0.55, 0.50, 0.45, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="ceil_mesh"]
+size = Vector3(8, 0.05, 16)
+
+[sub_resource type="StandardMaterial3D" id="ceil_mat"]
+albedo_color = Color(0.96, 0.96, 0.96, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="back_mesh"]
+size = Vector3(8, 4, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="wall_mat"]
+albedo_color = Color(0.92, 0.92, 0.90, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="left_mesh"]
+size = Vector3(0.05, 4, 16)
+
+[sub_resource type="BoxMesh" id="right_mesh"]
+size = Vector3(0.05, 4, 16)
+
+[node name="Room" type="Node3D"]
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -6)
+mesh = SubResource("floor_mesh")
+surface_material_override/0 = SubResource("floor_mat")
+cast_shadow = 0
+
+[node name="Ceiling" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -6)
+mesh = SubResource("ceil_mesh")
+surface_material_override/0 = SubResource("ceil_mat")
+cast_shadow = 0
+
+[node name="BackWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -14)
+mesh = SubResource("back_mesh")
+surface_material_override/0 = SubResource("wall_mat")
+cast_shadow = 0
+
+[node name="LeftWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.5, -6)
+mesh = SubResource("left_mesh")
+surface_material_override/0 = SubResource("wall_mat")
+cast_shadow = 0
+
+[node name="RightWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, -6)
+mesh = SubResource("right_mesh")
+surface_material_override/0 = SubResource("wall_mat")
+cast_shadow = 0

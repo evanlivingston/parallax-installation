@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cvndf0x2hk1px"]
+
+[ext_resource type="Script" uid="uid://cqotmjit4g8ui" path="res://scripts/OffAxisCamera.gd" id="1_cam"]
+[ext_resource type="PackedScene" uid="uid://dssjccmkv2e2p" path="res://assets/sculpture_bust_of_roza_loewenfeld.glb" id="2_bust"]
+[ext_resource type="Script" uid="uid://bdvjvs270mqkl" path="res://scripts/SceneSetup.gd" id="3_setup"]
+[ext_resource type="PackedScene" path="res://scenes/room.tscn" id="5_room"]
+
+[sub_resource type="Environment" id="env_1"]
+background_mode = 1
+background_color = Color(0.85, 0.85, 0.85, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.9, 0.9, 1, 1)
+ambient_light_energy = 0.6
+tonemap_mode = 2
+glow_bloom = 0.06
+
+[sub_resource type="CameraAttributesPractical" id="cam_attr"]
+
+[node name="Main" type="Node3D" unique_id=1059654850]
+script = ExtResource("3_setup")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2085169480]
+environment = SubResource("env_1")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1430998357]
+transform = Transform3D(0.707, -0.5, 0.5, 0, 0.707, 0.707, -0.707, -0.5, 0.5, 0, 4, 2)
+light_color = Color(1, 0.97, 0.92, 1)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="FillLight" type="OmniLight3D" parent="." unique_id=1597380780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.69934726, 1.0543873)
+light_color = Color(0.8, 0.85, 1, 1)
+shadow_enabled = true
+omni_range = 10.0
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1829312170]
+transform = Transform3D(1, 0, 0, 0, 0.9796664, -0.20063335, 0, 0.20063335, 0.9796664, -0.064068556, 0.22554326, 2.1415942)
+attributes = SubResource("cam_attr")
+far = 100.0
+script = ExtResource("1_cam")
+screen_size_inches = 27.0
+lerp_speed = 1.0
+
+[node name="Room" parent="." unique_id=2137452169 instance=ExtResource("5_room")]
+transform = Transform3D(1, 0, 0, 0, 0.6008289, 0, 0, 0, 1, 0, 0.7417455, 9.484885)
+
+[node name="Bust" type="Node3D" parent="." unique_id=1456445150]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 0.001, 0, -0.27, -0.108)
+
+[node name="Sculpture" parent="Bust" unique_id=53897644 instance=ExtResource("2_bust")]
+transform = Transform3D(0.6174204, 0, 0.78663343, 0, 1, 0, -0.78663343, 0, 0.6174204, 0, 537.4876, 0)
